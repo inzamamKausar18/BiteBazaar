@@ -1,0 +1,209 @@
+[
+  {
+    "model": "bitebazaar.restaurant",
+    "pk": 1,
+    "fields": {
+      "name": "Sharma Dhaba",
+      "location": "Gate No. 1, Near Engineering College",
+      "contact_number": "9876543210",
+      "description": "Classic home-style North Indian food loved by students for 10+ years.",
+      "cuisine_type": "North Indian",
+      "is_open": true,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "bitebazaar.restaurant",
+    "pk": 2,
+    "fields": {
+      "name": "Rajesh Fast Food",
+      "location": "College Road, Opp. Main Hostel",
+      "contact_number": "9823456789",
+      "description": "Quick bites, rolls, and burgers — perfect between lectures.",
+      "cuisine_type": "Fast Food",
+      "is_open": true,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "bitebazaar.restaurant",
+    "pk": 3,
+    "fields": {
+      "name": "South Spice Corner",
+      "location": "Market Lane, Near Boys Hostel",
+      "contact_number": "9812345678",
+      "description": "Authentic South Indian breakfast and meals all day.",
+      "cuisine_type": "South Indian",
+      "is_open": true,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 1,
+    "fields": {
+      "restaurant": 1,
+      "name": "Dal Tadka",
+      "description": "Smoky yellow dal with ghee and cumin.",
+      "price": "80.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 2,
+    "fields": {
+      "restaurant": 1,
+      "name": "Paneer Butter Masala",
+      "description": "Rich tomato-based curry with soft paneer cubes.",
+      "price": "140.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 3,
+    "fields": {
+      "restaurant": 1,
+      "name": "Chicken Curry",
+      "description": "Spicy home-style chicken curry with fresh spices.",
+      "price": "160.00",
+      "category": "non_veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 4,
+    "fields": {
+      "restaurant": 1,
+      "name": "Roti 2 pcs",
+      "description": "Fresh whole wheat rotis.",
+      "price": "20.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 5,
+    "fields": {
+      "restaurant": 1,
+      "name": "Lassi",
+      "description": "Sweet chilled lassi.",
+      "price": "40.00",
+      "category": "beverage",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 6,
+    "fields": {
+      "restaurant": 2,
+      "name": "Veg Burger",
+      "description": "Crispy patty with veggies and sauces in a toasted bun.",
+      "price": "70.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 7,
+    "fields": {
+      "restaurant": 2,
+      "name": "Chicken Roll",
+      "description": "Spiced chicken wrap with onion and green chutney.",
+      "price": "90.00",
+      "category": "non_veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 8,
+    "fields": {
+      "restaurant": 2,
+      "name": "French Fries",
+      "description": "Salted crispy fries served hot.",
+      "price": "60.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 9,
+    "fields": {
+      "restaurant": 2,
+      "name": "Cold Coffee",
+      "description": "Blended cold coffee with ice cream.",
+      "price": "70.00",
+      "category": "beverage",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 10,
+    "fields": {
+      "restaurant": 3,
+      "name": "Masala Dosa",
+      "description": "Crispy dosa with spiced potato filling and coconut chutney.",
+      "price": "70.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 11,
+    "fields": {
+      "restaurant": 3,
+      "name": "Idli Sambar 3 pcs",
+      "description": "Soft idlis with hot sambar and chutneys.",
+      "price": "55.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 12,
+    "fields": {
+      "restaurant": 3,
+      "name": "Vada 2 pcs",
+      "description": "Crispy medu vada served with sambar.",
+      "price": "45.00",
+      "category": "veg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 13,
+    "fields": {
+      "restaurant": 3,
+      "name": "Filter Coffee",
+      "description": "Strong South Indian filter coffee.",
+      "price": "30.00",
+      "category": "beverage",
+      "is_available": true
+    }
+  },
+  {
+    "model": "bitebazaar.menuitem",
+    "pk": 14,
+    "fields": {
+      "restaurant": 3,
+      "name": "Gulab Jamun 2 pcs",
+      "description": "Soft fried milk balls soaked in rose sugar syrup.",
+      "price": "40.00",
+      "category": "dessert",
+      "is_available": true
+    }
+  }
+]

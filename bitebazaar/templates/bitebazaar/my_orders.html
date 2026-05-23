@@ -1,0 +1,55 @@
+{% extends "bitebazaar/base.html" %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <h2 class="section-heading">📋 My Orders</h2>
+    <p class="section-sub">Track all your past orders from local restaurants.</p>
+
+    {% if orders %}
+      {% for order in orders %}
+        <div class="order-card">
+          <div class="order-card-header">
+            <div>
+              <h4 style="margin-bottom: 4px;">Order #{{ order.id }} — {{ order.restaurant.name }}</h4>
+              <small style="color: var(--slate);">{{ order.created_at|date:"d M Y, h:i A" }}</small>
+            </div>
+            <span class="status-badge status-{{ order.status }}">
+              {{ order.get_status_display }}
+            </span>
+          </div>
+
+          <!-- Items listed as comma-separated -->
+          <p style="font-size: 0.9rem; color: var(--slate); margin-bottom: 10px;">
+            🍴
+            {% for item in order.items.all %}
+              {{ item.menu_item.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <strong style="color: var(--saffron); font-size: 1.05rem;">₹{{ order.total_price }}</strong>
+              <span style="color: var(--slate); font-size: 0.85rem; margin-left: 10px;">
+                📞 Restaurant: {{ order.restaurant.contact_number }}
+              </span>
+            </div>
+            <a href="{% url 'order_confirmation' order.id %}" class="btn btn-outline btn-sm">
+              View Details
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon">📦</div>
+        <h3>No orders yet</h3>
+        <p>You haven't placed any orders. Go ahead and explore!</p>
+        <a href="{% url 'restaurant_list' %}" class="btn btn-primary">Browse Restaurants</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

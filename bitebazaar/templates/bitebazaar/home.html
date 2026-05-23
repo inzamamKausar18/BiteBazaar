@@ -1,0 +1,93 @@
+{% extends "bitebazaar/base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Local food, <em>delivered</em> to your door.</h1>
+    <p>Discover the best dhabas and restaurants near our college — without Swiggy or Zomato.</p>
+    <form class="hero-search" action="{% url 'restaurant_list' %}" method="get">
+      <input type="text" name="q" placeholder="Search restaurants…" />
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- Featured Restaurants Section -->
+<section class="page-section">
+  <div class="container">
+    <h2 class="section-heading">🔥 Popular Near You</h2>
+    <p class="section-sub">Hand-picked local favourites trusted by students.</p>
+
+    {% if restaurants %}
+      <div class="card-grid">
+        {% for restaurant in restaurants %}
+          <div class="restaurant-card">
+            <!-- Card Banner with emoji icon -->
+            <div class="card-banner">
+              🍽
+            </div>
+            <div class="card-body">
+              <h3>{{ restaurant.name }}</h3>
+              <div class="card-meta">
+                <span>📍 {{ restaurant.location }}</span>
+                <span>🍴 {{ restaurant.cuisine_type }}</span>
+              </div>
+              {% if restaurant.is_open %}
+                <span class="badge badge-open">● Open Now</span>
+              {% endif %}
+              <div style="margin-top: 16px;">
+                <a href="{% url 'menu' restaurant.id %}" class="btn btn-primary btn-block">View Menu</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div style="text-align:center; margin-top: 36px;">
+        <a href="{% url 'restaurant_list' %}" class="btn btn-outline">Browse All Restaurants →</a>
+      </div>
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon">🏪</div>
+        <h3>No restaurants yet</h3>
+        <p>Ask your admin to add some local restaurants.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- How It Works -->
+<section style="background: var(--charcoal); padding: 60px 20px;">
+  <div class="container" style="text-align: center;">
+    <h2 style="color: var(--turmeric); margin-bottom: 40px;">How BiteBazaar Works</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;">
+      {% for step in "123"|make_list %}
+        {% if forloop.counter == 1 %}
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 12px;">🔍</div>
+            <h4 style="color: #fff; margin-bottom: 8px;">Browse Restaurants</h4>
+            <p style="color: #aaa; font-size: 0.92rem;">Find dhabas and food joints near your college.</p>
+          </div>
+        {% elif forloop.counter == 2 %}
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 12px;">🛒</div>
+            <h4 style="color: #fff; margin-bottom: 8px;">Add to Cart</h4>
+            <p style="color: #aaa; font-size: 0.92rem;">Pick your favourite items and build your order.</p>
+          </div>
+        {% elif forloop.counter == 3 %}
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 12px;">📞</div>
+            <h4 style="color: #fff; margin-bottom: 8px;">Confirm by Call</h4>
+            <p style="color: #aaa; font-size: 0.92rem;">The restaurant calls you to confirm. No online payment needed!</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

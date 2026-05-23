@@ -1,0 +1,63 @@
+{% extends "bitebazaar/base.html" %}
+{% block title %}Restaurants{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <h2 class="section-heading">🏪 All Restaurants</h2>
+    <p class="section-sub">{{ restaurants|length }} local eateries listed near your college</p>
+
+    <!-- Search Bar -->
+    <form class="search-bar" method="get" action="{% url 'restaurant_list' %}">
+      <input type="text" name="q" value="{{ query }}" placeholder="Search by restaurant name…" />
+      <button type="submit" class="btn btn-primary">Search</button>
+      {% if query %}
+        <a href="{% url 'restaurant_list' %}" class="btn btn-outline">Clear</a>
+      {% endif %}
+    </form>
+
+    {% if restaurants %}
+      <div class="card-grid">
+        {% for restaurant in restaurants %}
+          <div class="restaurant-card">
+            <div class="card-banner" style="font-size: 3.5rem;">
+              {% if restaurant.cuisine_type == "South Indian" %}🍛
+              {% elif restaurant.cuisine_type == "Chinese" %}🥢
+              {% elif restaurant.cuisine_type == "Pizza" %}🍕
+              {% elif restaurant.cuisine_type == "Burger" %}🍔
+              {% else %}🍽{% endif %}
+            </div>
+            <div class="card-body">
+              <h3>{{ restaurant.name }}</h3>
+              <div class="card-meta">
+                <span>📍 {{ restaurant.location }}</span>
+                <span>🍴 {{ restaurant.cuisine_type }}</span>
+                <span>📞 {{ restaurant.contact_number }}</span>
+              </div>
+              {% if restaurant.description %}
+                <p style="font-size: 0.87rem; color: var(--slate); margin-bottom: 12px;">{{ restaurant.description }}</p>
+              {% endif %}
+              <span class="badge {% if restaurant.is_open %}badge-open{% else %}badge-nonveg{% endif %}">
+                {% if restaurant.is_open %}● Open{% else %}● Closed{% endif %}
+              </span>
+              <div style="margin-top: 16px;">
+                <a href="{% url 'menu' restaurant.id %}" class="btn btn-primary btn-block">View Menu</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <h3>No restaurants found</h3>
+        <p>{% if query %}Try a different search term.{% else %}No restaurants have been added yet.{% endif %}</p>
+        {% if query %}
+          <a href="{% url 'restaurant_list' %}" class="btn btn-outline">Show All</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

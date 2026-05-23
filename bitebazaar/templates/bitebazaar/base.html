@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}BiteBazaar{% endblock %} — Local Food, Real Fast</title>
+  <link rel="stylesheet" href="{% static 'bitebazaar/css/style.css' %}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="{% url 'home' %}">Bite<span>Bazaar</span> 🍛</a>
+    <ul class="nav-links">
+      <li><a href="{% url 'restaurant_list' %}">Restaurants</a></li>
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+        <li>
+          <a href="{% url 'cart' %}" class="cart-link">
+            🛒 Cart
+            {% with request.session.cart.items as cart_items %}
+              {% if cart_items %}
+                <span class="cart-badge">{{ cart_items|length }}</span>
+              {% endif %}
+            {% endwith %}
+          </a>
+        </li>
+        <li><a href="{% url 'logout' %}">Logout ({{ user.username }})</a></li>
+      {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Sign Up</a></li>
+        <li><a href="{% url 'cart' %}" class="cart-link">🛒 Cart</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<!-- ── FLASH MESSAGES ─────────────────────────────── -->
+{% if messages %}
+<div class="messages-wrapper">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ── PAGE CONTENT ───────────────────────────────── -->
+{% block content %}{% endblock %}
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <p>Made with <span>❤</span> for college food lovers · BiteBazaar © 2025</p>
+</footer>
+
+<div id="toast"></div>
+<script src="{% static 'bitebazaar/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

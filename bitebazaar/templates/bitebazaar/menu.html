@@ -1,0 +1,94 @@
+{% extends "bitebazaar/base.html" %}
+{% block title %}{{ restaurant.name }} Menu{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+
+    <!-- Restaurant Info Banner -->
+    <div class="restaurant-hero">
+      <div class="restaurant-hero-icon">🍽</div>
+      <div>
+        <h1>{{ restaurant.name }}</h1>
+        <div class="info">
+          📍 {{ restaurant.location }} &nbsp;|&nbsp;
+          🍴 {{ restaurant.cuisine_type }} &nbsp;|&nbsp;
+          📞 {{ restaurant.contact_number }}
+        </div>
+        {% if restaurant.description %}
+          <p style="margin-top: 10px; color: var(--turmeric); font-size: 0.93rem;">{{ restaurant.description }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Menu Categories -->
+    {% if categories %}
+      {% for category, items in categories.items %}
+        <div class="menu-category">
+          <h3>
+            {% if category == "Veg" %}🥦 Veg
+            {% elif category == "Non-Veg" %}🍗 Non-Veg
+            {% elif category == "Beverage" %}🧃 Beverages
+            {% elif category == "Dessert" %}🍮 Desserts
+            {% else %}🍽 {{ category }}
+            {% endif %}
+          </h3>
+
+          <div class="menu-grid">
+            {% for item in items %}
+              <div class="menu-item-card">
+                <div class="item-header">
+                  <div>
+                    <div class="item-name">{{ item.name }}</div>
+                    <span class="badge
+                      {% if item.category == 'veg' %}badge-veg
+                      {% elif item.category == 'non_veg' %}badge-nonveg
+                      {% elif item.category == 'beverage' %}badge-beverage
+                      {% else %}badge-dessert{% endif %}
+                      " style="margin-top: 4px; display: inline-block;">
+                      {% if item.category == 'veg' %}🟢 Veg
+                      {% elif item.category == 'non_veg' %}🔴 Non-Veg
+                      {% elif item.category == 'beverage' %}🔵 Beverage
+                      {% else %}🟡 Dessert{% endif %}
+                    </span>
+                  </div>
+                  <div class="item-price">₹{{ item.price }}</div>
+                </div>
+
+                {% if item.description %}
+                  <p class="item-desc">{{ item.description }}</p>
+                {% endif %}
+
+                <!-- Add to Cart button — uses AJAX via main.js -->
+                <button class="add-btn" data-item-id="{{ item.id }}">
+                  + Add to Cart
+                </button>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon">📋</div>
+        <h3>Menu not available yet</h3>
+        <p>This restaurant hasn't added any items yet. Check back soon!</p>
+        <a href="{% url 'restaurant_list' %}" class="btn btn-outline">← Back to Restaurants</a>
+      </div>
+    {% endif %}
+
+    <!-- Floating Cart CTA -->
+    {% with request.session.cart.items as cart_items %}
+      {% if cart_items %}
+        <div style="position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 999;">
+          <a href="{% url 'cart' %}" class="btn btn-primary" style="padding: 14px 36px; font-size: 1rem; box-shadow: 0 8px 28px rgba(255,107,53,0.45);">
+            🛒 View Cart ({{ cart_items|length }} item{{ cart_items|length|pluralize }})
+          </a>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+  </div>
+</section>
+{% endblock %}
